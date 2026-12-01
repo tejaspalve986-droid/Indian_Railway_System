@@ -416,35 +416,95 @@ seat_number = [1,2,3,4,5]
 
 # Train Shedule Management ---------------------------------------------------------------------
 
-train_schedule =[]
+# train_schedule =[]
 
-train_schedule.append({
-    "number":1234,
-    "name":"Rajdhani Express",
-    "departure":"14:00",
-    "arrival":"10:30",
-    "duration":"20h 30m"
-})
+# train_schedule.append({
+#     "number":1234,
+#     "name":"Rajdhani Express",
+#     "departure":"14:00",
+#     "arrival":"10:30",
+#     "duration":"20h 30m"
+# })
 
-train_schedule.append({
-    "number":1233,
-    "name":"Deccan Express",
-    "departure":"16:00",
-    "arrival":"9:30",
-    "duration":"4h 30m"
-})
+# train_schedule.append({
+#     "number":1233,
+#     "name":"Deccan Express",
+#     "departure":"16:00",
+#     "arrival":"9:30",
+#     "duration":"4h 30m"
+# })
 
-# List Operation 
+# # List Operation 
 
-print("Train Schedules")
-print(f"Total trains :{len(train_schedule)}")
+# print("Train Schedules")
+# print(f"Total trains :{len(train_schedule)}")
 
-first_train = train_schedule[0]
-print(f"First Train :{first_train}")
+# first_train = train_schedule[0]
+# print(f"First Train :{first_train}")
 
-Morning_train = train_schedule[:1]
-print(f"Morning Train  :{[t['name'] for t in Morning_train]}")
+# Morning_train = train_schedule[:1]
+# print(f"Morning Train  :{[t['name'] for t in Morning_train]}")
 
-print(Morning_train)
+# print(Morning_train)
 
+# Exception Handling ---------------------------------------------------------------------------
+
+# import os
+
+
+# def safe_files_read(filename):
+#     try:
+#         with open(filename,'r') as file:
+#             return file.read()
+#     except FileNotFoundError:
+#         print(f"Error : File'{filename}' not Found !")
+#         return None
+#     except PermissionError:
+#         print(f"Error : No permission to read {filename}")
+#         return None
+#     except Exception as e :
+#         print(f"Error : Error reading File {e}")
+#         return None
+# # print(safe_files_read("example.txt"))
+# # print(safe_files_read("Assignment.py"))
+
+# def safe_file_write(filename,content):
+#     try:
+        
+
+#         with open (filename,'w') as file :
+#             file.write(content)
+#             print(f"Successfully wrote to {filename}")
+#             return True
+#     except PermissionError:
+#         print(f"No permission to write {filename}")
+#         return False
+#     except Exception as e:
+#         print(f"Error :Error writing file {e}")
+#         return False 
+
+# def backup_file(filename):
+#     try:
+#         if (filename):
+#             backup_name =f"{filename} Backup."
+#             with open(filename,'r') as original:
+#                 content = original.read()
+#             with open(backup_name,'w'):
+#                 backup_name.write(content)
+#             print(f"Backup created :{backup_name}")
+#             return True
+#         else:
+#             print(f"file'{filename}' does not exists !!")
+#     except Exception as e:
+#         print(f"Error : Error creating backup {e}")
+#         return False
+# print("== Safe File Operations ==")
+
+# content = safe_files_read("example.txt")
+# safe_file_write("data.txt","Sample booking data")
+# backup_file("data.txt")
+# content=safe_files_read("data.txt")
+
+# if content:
+#     print(f"file content :{content}")
 
