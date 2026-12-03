@@ -166,3 +166,52 @@
 #     print("Missing Field Errors:",e)
 # except* InvalidEmailError as e :
 #     print("Invalid Email Errors :",e)
+
+import re
+
+def login():
+
+    try:
+        email = input("Enter your email: ").strip()
+        password = input("Enter your password: ")
+
+        # Empty field validation
+        if not email and not password:
+            raise ValueError("Email and password are required.")
+
+        if not email:
+            raise ValueError("Please enter your email.")
+
+        if not password:
+            raise ValueError("Please enter your password.")
+
+        # Email validation
+        pattern = r'^[\w.-]+@[\w.-]+\.\w+$'
+
+        if not re.match(pattern, email):
+            raise ValueError("Invalid email format.")
+
+        # Password validation
+        if len(password) < 6:
+            raise ValueError("Password must contain at least 6 characters.")
+
+        # Demo credentials
+        correct_email = "user@gmail.com"
+        correct_password = "123456"
+
+        if email != correct_email:
+            raise ValueError("Incorrect email address.")
+
+        if password != correct_password:
+            raise ValueError("Incorrect password.")
+
+        print("Login successful! Welcome back.")
+
+    except ValueError as e:
+        print("Error:", e)
+
+    except Exception:
+        print("Something went wrong. Please try again.")
+
+
+login()
